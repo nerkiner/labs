@@ -295,8 +295,8 @@ int main(void)
 
     for (;;) {
         printf("\n==============================\n");
-        printf("Lab work No. 3, variant 1\n");
-        printf("Student: Last name First name, group XXXX\n"); /* <-- put your data here */
+        printf("Lab 3, v 1\n");
+        printf("Student: Malinovskiy Bogdan, group ITPM-126\n"); /* <-- put your data here */
         printf("==============================\n");
         printf("1. Compute pi (trapezoid method)\n");
         printf("2. Local maxima of an array\n");
