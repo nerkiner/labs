@@ -99,7 +99,7 @@ static void task_sort(sort_fn sort, const char *name, char trace)
     int n;
 
     printf("%s\n", name);
-    printf("Enter an array in one line, e.g. [5, -3, 12, 7] (max %d elements):\n",
+    printf("Enter an array in one line, (max %d elements):\n",
            ARRAY_MAX_SIZE);
     if (!array_input(a, ARRAY_MAX_SIZE, &n, trace))
         return;
