@@ -40,7 +40,7 @@ int array_input(int *a, int max_size, int *n, char trace)
     size_t len = strlen(line);
     if (len > 0 && line[len - 1] == '\n') {
         line[--len] = '\0';
-    } else if (len == sizeof line - 1) { /* no newline: the line did not fit */
+    } else if (len == sizeof line - 1) { 
         clear_rest_of_line();
         printf("Error: the input line is too long.\n");
         return 0;
@@ -97,7 +97,7 @@ int array_input(int *a, int max_size, int *n, char trace)
             printf("Error: expected ',' between elements, found \"%.10s\".\n", p);
             return 0;
         }
-        p++; /* skip the comma */
+        p++; 
     }
 
     *n = count;
@@ -108,7 +108,7 @@ void array_print(const int *a, int n, char trace)
 {
     int max_len = 0;
     for (int i = 0; i < n; i++) {
-        int l = snprintf(NULL, 0, "%d", a[i]); /* length including the sign */
+        int l = snprintf(NULL, 0, "%d", a[i]); 
         if (l > max_len)
             max_len = l;
     }
@@ -140,7 +140,7 @@ void bubble_sort(int *a, int n, char trace)
             printf("Pass %d: ", pass + 1);
             array_print(a, n, 'f');
         }
-        if (!swapped) /* already sorted, stop early */
+        if (!swapped) 
             break;
     }
 }
