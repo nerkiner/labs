@@ -8,7 +8,6 @@
 
 #define STR_MAX 1024
 
-/* ---------- Safe input ---------- */
 
 static void clear_input(void)
 {
@@ -16,8 +15,6 @@ static void clear_input(void)
     while ((c = getchar()) != '\n' && c != EOF) {}
 }
 
-/* Reads an int with scanf check; repeats the prompt on error.
-   Accepted values: [min, max]. */
 static int read_int(const char *prompt, int min, int max)
 {
     int x;
@@ -66,7 +63,6 @@ static double read_double(const char *prompt, double min, double max)
     }
 }
 
-/* Reads a whole line (with spaces) via scanf("%[^\n]") with a check. */
 static void read_line(const char *prompt, char *buf, int size)
 {
     char fmt[32];
@@ -87,8 +83,6 @@ static void read_line(const char *prompt, char *buf, int size)
     }
 }
 
-/* Array input: length first, then each element separately.
-   The caller must free the memory. */
 static int *read_array(int *n_out)
 {
     int n = read_int("Enter array length (1..100000): ", 1, 100000);
@@ -106,7 +100,6 @@ static int *read_array(int *n_out)
     return a;
 }
 
-/* ---------- Task 1 ---------- */
 
 static double f(double x)
 {
@@ -142,7 +135,6 @@ static void task1(void)
         printf("The requested precision was not reached (limit on n).\n");
 }
 
-/* ---------- Task 2 ---------- */
 
 static void task2(void)
 {
@@ -163,7 +155,6 @@ static void task2(void)
     free(a);
 }
 
-/* ---------- Task 3 ---------- */
 
 static void task3(void)
 {
@@ -180,7 +171,7 @@ static void task3(void)
             start = i;
             len = 1;
         }
-        if (len > best_len) { /* strictly greater -> the first one is kept */
+        if (len > best_len) {
             best_len = len;
             best_start = start;
         }
@@ -193,7 +184,6 @@ static void task3(void)
     free(a);
 }
 
-/* ---------- Task 4 ---------- */
 
 static int reverse_number(int x)
 {
@@ -215,7 +205,7 @@ static void task4(void)
 {
     int a[30];
     for (int i = 0; i < 30; i++)
-        a[i] = 10 + rand() % 99990; /* 10..99999 */
+        a[i] = 10 + rand() % 99990;
 
     printf("Original array:\n");
     print_array(a, 30);
@@ -227,7 +217,6 @@ static void task4(void)
     print_array(a, 30);
 }
 
-/* ---------- Task 5 ---------- */
 
 static char shift_letter(char c, int shift)
 {
@@ -235,8 +224,7 @@ static char shift_letter(char c, int shift)
         return (char)('A' + ((c - 'A') + shift + 26) % 26);
     if (c >= 'a' && c <= 'z')
         return (char)('a' + ((c - 'a') + shift + 26) % 26);
-    return c; /* digits and other characters are not encrypted */
-}
+    return c;
 
 static void task5(void)
 {
@@ -261,9 +249,7 @@ static void task5(void)
     }
 }
 
-/* ---------- Task 6 ---------- */
 
-/* Length of the word starting at position p (up to a space or end of string). */
 static int word_len(const char *p)
 {
     int len = 0;
@@ -277,9 +263,9 @@ static void task6(void)
     char s[STR_MAX];
     read_line("Enter a string (words separated by spaces): ", s, STR_MAX);
 
-    int prev = 0; /* length printed on the previous pass */
+    int prev = 0;
     for (;;) {
-        /* find the minimal word length greater than prev */
+
         int min = 0;
         for (const char *p = s; *p != '\0';) {
             if (*p == ' ') { p++; continue; }
@@ -291,7 +277,6 @@ static void task6(void)
         if (min == 0)
             break;
 
-        /* print all words of length min in their original order */
         for (const char *p = s; *p != '\0';) {
             if (*p == ' ') { p++; continue; }
             int len = word_len(p);
@@ -303,7 +288,6 @@ static void task6(void)
     }
 }
 
-/* ---------- main ---------- */
 
 int main(void)
 {
