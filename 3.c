@@ -205,7 +205,7 @@ static void task4(void)
 {
     int a[30];
     for (int i = 0; i < 30; i++)
-        a[i] = 10 + rand() % 99990;
+        a[i] = 10 + rand() % 99990; /* 10..99999 */
 
     printf("Original array:\n");
     print_array(a, 30);
@@ -218,6 +218,7 @@ static void task4(void)
 }
 
 
+
 static char shift_letter(char c, int shift)
 {
     if (c >= 'A' && c <= 'Z')
@@ -225,6 +226,7 @@ static char shift_letter(char c, int shift)
     if (c >= 'a' && c <= 'z')
         return (char)('a' + ((c - 'a') + shift + 26) % 26);
     return c;
+}
 
 static void task5(void)
 {
@@ -294,9 +296,9 @@ int main(void)
     srand((unsigned)time(NULL));
 
     for (;;) {
-        printf("\n==============================\n");
+        printf("==============================\n");
         printf("Lab 3, v 1\n");
-        printf("Student: Malinovskiy Bogdan, group ITPM-126\n"); /* <-- put your data here */
+        printf("Student: Malinovskiy Bogdan, group ITPM-126\n");
         printf("==============================\n");
         printf("1. Compute pi (trapezoid method)\n");
         printf("2. Local maxima of an array\n");
