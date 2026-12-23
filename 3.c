@@ -30,7 +30,7 @@ static int read_int(const char *prompt, int min, int max)
             clear_input();
             continue;
         }
-        clear_input(); /* drop the rest of the line */
+        clear_input(); 
         if (x < min || x > max) {
             printf("Error: the number must be between %d and %d.\n", min, max);
             continue;
@@ -205,7 +205,7 @@ static void task4(void)
 {
     int a[30];
     for (int i = 0; i < 30; i++)
-        a[i] = 10 + rand() % 99990; /* 10..99999 */
+        a[i] = 10 + rand() % 99990; 
 
     printf("Original array:\n");
     print_array(a, 30);
